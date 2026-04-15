@@ -81,8 +81,10 @@ export default function ProofSection() {
         <div style={panel}>
           <h3 style={panelH3}>Mainnet smoke-test transactions</h3>
           <p style={note}>
-            Full-path test run on X Layer — OKX DEX swap, pre-execution security scan, TEE
-            EIP-712 signing, native transfer.
+            Dedicated Social-Pulse agent wallet <code style={inlineCode}>{AGENT_WALLET}</code>,
+            funded with 0.2 OKB on X Layer. Full-path flow: security pre-scan → OKX DEX swap →
+            TEE EIP-712 sign → native send → ERC-20 contract-call. All confirmed on X Layer
+            mainnet (chainId 196). Click any hash to verify on OKLink.
           </p>
           <div style={txList}>
             {TX_PROOFS.map((tx) => (
@@ -97,6 +99,24 @@ export default function ProofSection() {
                 <span style={txLabel}>{tx.label}</span>
                 <span style={txHash}>{tx.hash.slice(0, 10)}…{tx.hash.slice(-8)} ↗</span>
               </a>
+            ))}
+          </div>
+        </div>
+
+        <div style={panel}>
+          <h3 style={panelH3}>TEE signatures (off-chain, same primitive as 7702 auth)</h3>
+          <p style={note}>
+            The agent signs EIP-712 typed-data inside the OKX Agentic Wallet TEE. The private
+            key never leaves the enclave. The exact same signing path produces EIP-7702
+            authorization tuples and x402 payment authorizations in production.
+          </p>
+          <div style={txList}>
+            {SIGNATURES.map((s) => (
+              <div key={s.sig} style={txRow}>
+                <span style={txChain}>TEE</span>
+                <span style={txLabel}>{s.label}</span>
+                <span style={txHash}>{s.sig.slice(0, 10)}…{s.sig.slice(-8)}</span>
+              </div>
             ))}
           </div>
         </div>
@@ -263,6 +283,15 @@ const txHash: React.CSSProperties = {
   fontFamily: "monospace",
   fontSize: 11,
   color: "#94a3b8",
+};
+
+const inlineCode: React.CSSProperties = {
+  background: "rgba(148,163,184,0.12)",
+  padding: "1px 6px",
+  borderRadius: 4,
+  margin: "0 2px",
+  fontSize: 11.5,
+  fontFamily: "monospace",
 };
 
 const foot: React.CSSProperties = {
