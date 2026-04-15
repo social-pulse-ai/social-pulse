@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+logs/
+*.log
+.DS_Store
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+
+# Next.js
+web/.next/
+web/out/
+web/node_modules/
+
+# Agent state
+.agent-state.json
+
+# Project-local onchainos CLI home (isolated session / wallets / audit)
+.onchainos/

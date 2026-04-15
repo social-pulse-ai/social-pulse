@@ -1,0 +1,39 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b1220;
+  color: #e2e8f0;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-snap-type: y proximity;
+}
+
+section[data-snap] {
+  scroll-snap-align: start;
+  scroll-margin-top: 60px;
+}
+
+/* Hide scrollbar everywhere but keep scrolling */
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-track {
+  background: #0b1220;
+}
+body::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+/* Prevent horizontal overflow on narrow screens */
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
